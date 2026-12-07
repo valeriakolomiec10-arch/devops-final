@@ -1,8 +1,8 @@
 services:
   app:
-    build: .
+    image: devops-final-app:latest 
     ports: 
-      - "3000:3000"
+      - "3002:3000"
     restart: unless-stopped
 
   prometheus:
