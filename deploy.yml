@@ -1,0 +1,39 @@
+---
+- name: Deploy DevOps Final Project
+  hosts: localhost
+  connection: local
+  become: yes
+
+  tasks:
+    - name: Check if Docker is installed
+      command: docker --version
+      register: docker_check
+      ignore_errors: yes
+
+    - name: Install Docker (Ubuntu/Debian)
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+      when: docker_check.rc != 0
+
+    - name: Create deployment directory
+      file:
+        path: /opt/devops-final
+        state: directory
+        mode: '0755'
+
+    - name: Copy docker-compose.yml
+      copy:
+        src: docker-compose.yml
+        dest: /opt/devops-final/docker-compose.yml
+
+    - name: Copy prometheus.yml
+      copy:
+        src: prometheus.yml
+        dest: /opt/devops-final/prometheus.yml
+
+    - name: Start Docker Compose stack
+      command: docker-compose up -d
+      args:
+        chdir: /opt/devops-final

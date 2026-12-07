@@ -15,7 +15,7 @@ services:
       - app
 
   grafana:
-    image: grafana/grafana:latest
+    image: alpine
     ports:
       - "3001:3000"  # Grafana внутри на 3000, наружу отдаем на 3001
     volumes:
